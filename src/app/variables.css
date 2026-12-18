@@ -1,0 +1,26 @@
+:root {
+    /* Colors */
+    --color-background: #0B0B0C; /* Fundo principal */
+    --color-primary: #FB6F0E; /* Laranja destaque */
+    --color-text-primary: #E4E5EA; 
+    --color-surface: #171719; /* Cards e painéis */
+    --color-text-secondary: #A5A5B5; /* Textos secundários*/
+    --color-border: #3A3A40;
+    /* Font Family */
+    --font-primary: "Inter", sans-serif;
+
+    /* Font sizes */
+    --font-xs: 0.75rem;    /* 12px */
+    --font-sm: 0.875rem;   /* 14px */
+    --font-base: 1rem;     /* 16px */
+    --font-lg: 1.125rem;   /* 18px */
+    --font-xl: 1.25rem;    /* 20px */
+    --font-2xl: 1.5rem;    /* 24px */
+    --font-3xl: 2rem;      /* 32px */
+
+    /* Font Weights */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+}
