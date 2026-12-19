@@ -1,4 +1,5 @@
 import { pool } from "@/app/lib/db";
+import { hashPassword } from "@/features/auth/services/hashPassword";
 
 export async function checkMaxUsersLimit() {
     /* Verificar quantas usuários existem */
@@ -13,4 +14,14 @@ export async function checkMaxUsersLimit() {
         };
     }
     return {ok: true};
+}
+
+export async function createUser(name: string, email: string, password: string) {
+    
+    const limitCheck = await checkMaxUsersLimit();
+    if (!limitCheck.ok) {
+        return limitCheck
+    };
+    const passwordHash = await hashPassword(password);
+    await pool.query(`INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3)`, [name, email, passwordHash])
 }
