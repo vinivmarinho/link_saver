@@ -2,13 +2,16 @@
 import styles from "./RegisterForm.module.css";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 export default function RegisterForm() {
+    
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-
+    const router = useRouter();
     async function handleSubmit(event: React.SubmitEvent) {
+        
         event.preventDefault();
         try {
         const response = await fetch("/api/users", {
@@ -23,6 +26,10 @@ export default function RegisterForm() {
             return;
         }
         toast.success("Usuário cadastrado com sucesso!")
+        setTimeout(() => {
+            router.push("/login")
+        }, 2000);
+        
         } catch(error) {
             toast.error("Não foi possível cadastrar o usuário")
         }
@@ -39,9 +46,7 @@ export default function RegisterForm() {
                         name="name"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
-                        >
-
-                        </input>
+                        />
                     </div>
 
                     <div className={styles.field}>
@@ -51,7 +56,7 @@ export default function RegisterForm() {
                         name="email"
                         value={email}
                         onChange={(event) => setEmail(event.target.value)}
-                        ></input>
+                        />
                     </div>
 
                     <div className={styles.field}>
@@ -61,8 +66,7 @@ export default function RegisterForm() {
                         name="password"
                         value={password}
                         onChange={(event) => setPassword(event.target.value)}
-                        >
-                        </input>
+                        />
                     </div>
 
                     <div className={styles.field}>
